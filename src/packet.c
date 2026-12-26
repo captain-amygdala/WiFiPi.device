@@ -897,7 +897,7 @@ void PacketReceiver(struct SDIO *sdio, struct Task *caller)
             struct PacketMessage *msg;
 
             // Repeat until we run out of the messages
-            while(msg = (struct PacketMessage *)GetMsg(ctrl))
+            while((msg = (struct PacketMessage *)GetMsg(ctrl)) != NULL)
             {
                 // Put message in the control wait list
                 AddTail((struct List*)&ctrlWaitList, &msg->pm_Message.mn_Node);
@@ -921,7 +921,7 @@ void PacketReceiver(struct SDIO *sdio, struct Task *caller)
             if (maxCount)
             {
                 // Drain outgoing packet requests
-                while (msg = (struct IOSana2Req *)GetMsg(sender))
+                while ((msg = (struct IOSana2Req *)GetMsg(sender)) != NULL)
                 {
                     sendTransfer = TRUE;
 
