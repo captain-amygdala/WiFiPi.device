@@ -2003,14 +2003,14 @@ void HandleRequest(struct IOSana2Req *io)
                 complete = Do_S2_GETCRYPTTYPES(io);
                 break;
 
-            case S2_BROADCAST: /* Fallthrough */
+            case S2_BROADCAST:
                 io->ios2_DstAddr[0] = 0xff;
                 io->ios2_DstAddr[1] = 0xff;
                 io->ios2_DstAddr[2] = 0xff;
                 io->ios2_DstAddr[3] = 0xff;
                 io->ios2_DstAddr[4] = 0xff;
-                io->ios2_DstAddr[5] = 0xff;
-            case S2_MULTICAST: /* Fallthrough */
+                io->ios2_DstAddr[5] = 0xff; // fallthrough
+            case S2_MULTICAST:              // fallthrough
             case CMD_WRITE:
                 complete = Do_CMD_WRITE(io);
                 break;
