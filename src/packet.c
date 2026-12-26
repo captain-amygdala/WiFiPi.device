@@ -1754,6 +1754,7 @@ void PacketDump(struct SDIO *sdio, APTR data, char *src)
     if (dataLength % 16 != 0) bug("\n");
 }
 
+__attribute__((optimize("no-tree-loop-distribute-patterns")))
 static int int_strlen(const char *c)
 {
     int len = 0;

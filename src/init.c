@@ -81,6 +81,7 @@ const struct ModelDesc FirmwareMatrix[] =
     { NULL, NULL }
 };
 
+__attribute__((optimize("no-tree-loop-distribute-patterns")))
 void _bzero(APTR ptr, ULONG sz)
 {
     char *p = ptr;
@@ -89,6 +90,7 @@ void _bzero(APTR ptr, ULONG sz)
             *p++ = 0;
 }
 
+__attribute__((optimize("no-tree-loop-distribute-patterns")))
 APTR _memcpy(APTR dst, CONST_APTR src, ULONG sz)
 {
     UBYTE *d = dst;
@@ -99,6 +101,7 @@ APTR _memcpy(APTR dst, CONST_APTR src, ULONG sz)
     return dst;
 }
 
+__attribute__((optimize("no-tree-loop-distribute-patterns")))
 ULONG _strlen(CONST_STRPTR c)
 {
     ULONG result = 0;
@@ -108,6 +111,7 @@ ULONG _strlen(CONST_STRPTR c)
     return result;
 }
 
+__attribute__((optimize("no-tree-loop-distribute-patterns")))
 STRPTR _strncpy(STRPTR dst, CONST_STRPTR src, ULONG len)
 {
     ULONG slen = _strlen(src);
@@ -118,12 +122,14 @@ STRPTR _strncpy(STRPTR dst, CONST_STRPTR src, ULONG len)
     return dst;
 }
 
+__attribute__((optimize("no-tree-loop-distribute-patterns")))
 STRPTR _strcpy(STRPTR dst, CONST_STRPTR src)
 {
     _memcpy(dst, src, _strlen(src) + 1);
     return dst;
 }
 
+__attribute__((optimize("no-tree-loop-distribute-patterns")))
 int _strcmp(CONST_STRPTR s1, CONST_STRPTR s2)
 {
 	while (*s1 == *s2++)
@@ -132,6 +138,7 @@ int _strcmp(CONST_STRPTR s1, CONST_STRPTR s2)
 	return (*(const unsigned char *)s1 - *(const unsigned char *)(s2 - 1));
 }
 
+__attribute__((optimize("no-tree-loop-distribute-patterns")))
 int _strncmp(CONST_STRPTR s1, CONST_STRPTR s2, ULONG n)
 {
     if (n == 0) {
