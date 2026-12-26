@@ -2215,6 +2215,8 @@ int PacketUploadCLM(struct SDIO *sdio)
         UBYTE *data = sdio->s_Chip->c_CLMBase;
         UWORD flag = DL_BEGIN | (DLOAD_HANDLER_VER << DLOAD_FLAG_VER_SHIFT);
 
+        (void)transferred;
+
         struct UploadHeader {
             UWORD flag;
             UWORD dload_type;
